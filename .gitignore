@@ -1,0 +1,14 @@
+# Personal settings — do not share
+.claude/settings.local.json
+.claude/settings.json
+
+# Generated prototype outputs
+prototype/
+
+# Project-specific assets (not part of the assistant tool)
+assets/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>普西尼 - 设计图查看器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#1a1a1a;color:#fff;padding:20px}
+h1{text-align:center;margin-bottom:20px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{background:#2a2a2a;border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.card img{width:100%;display:block}
+.card-label{padding:10px 14px;font-size:13px;color:#ccc;text-align:center}
+.toolbar{position:sticky;top:0;background:#1a1a1a;padding:12px 0;z-index:10;margin-bottom:16px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.toolbar button{padding:8px 16px;border:1px solid #444;background:#2a2a2a;color:#fff;border-radius:8px;cursor:pointer;font-size:13px}
+.toolbar button:hover{background:#444}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:100;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal img{max-width:90vw;max-height:90vh;object-fit:contain}
+.modal-close{position:absolute;top:20px;right:20px;font-size:32px;cursor:pointer;color:#fff;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border-radius:50%}
+.modal-info{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:8px 16px;border-radius:8px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="filterAll()">全部 (29)</button>
+  <button onclick="filterTag('tab')">主导航页</button>
+  <button onclick="filterTag('product')">商品/组品</button>
+  <button onclick="filterTag('order')">订单</button>
+  <button onclick="filterTag('coupon')">优惠券/积分</button>
+  <button onclick="filterTag('event')">活动</button>
+  <button onclick="filterTag('merchant')">商户</button>
+  <button onclick="filterTag('modal')">弹窗</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="modal-close" onclick="closeModal()">✕</div>
+  <img id="modalImg" src="" alt="">
+  <div class="modal-info" id="modalInfo"></div>
+</div>
+
+<script>
+const pages = [
+  {file:'首页.png', tags:['tab'], label:'首页 - 主Tab'},
+  {file:'首页-推荐.png', tags:['tab'], label:'首页-推荐Tab'},
+  {file:'组品专区.png', tags:['tab','product'], label:'组品专区'},
+  {file:'组品详情.png', tags:['product'], label:'组品详情'},
+  {file:'组品弹窗.png', tags:['product','modal'], label:'组品弹窗'},
+  {file:'商品详情-团购.png', tags:['product'], label:'商品详情-团购'},
+  {file:'活动专区.png', tags:['tab','event'], label:'活动专区'},
+  {file:'活动详情-进行中.png', tags:['event'], label:'活动详情'},
+  {file:'购物车.png', tags:['tab','order'], label:'购物车'},
+  {file:'提交订单-多个.png', tags:['order'], label:'提交订单-多个商品'},
+  {file:'提交订单-组品.png', tags:['order'], label:'提交订单-组品'},
+  {file:'订单详情.png', tags:['order'], label:'订单详情'},
+  {file:'我的订单.png', tags:['order'], label:'我的订单'},
+  {file:'我的订单(1).png', tags:['order'], label:'我的订单(1)'},
+  {file:'我的.png', tags:['tab'], label:'我的 - 主Tab'},
+  {file:'个人信息.png', tags:[], label:'个人信息'},
+  {file:'领券中心.png', tags:['coupon'], label:'领券中心'},
+  {file:'领取优惠券.png', tags:['coupon'], label:'领取优惠券'},
+  {file:'优惠券详情.png', tags:['coupon'], label:'优惠券详情'},
+  {file:'优惠券详情-收藏.png', tags:['coupon'], label:'优惠券详情-收藏'},
+  {file:'积分明细.png', tags:['coupon'], label:'积分明细'},
+  {file:'积分转换.png', tags:['coupon'], label:'积分转换'},
+  {file:'兑换弹窗.png', tags:['coupon','modal'], label:'兑换弹窗'},
+  {file:'商户-默认.png', tags:['merchant'], label:'商户列表-默认'},
+  {file:'商户-展开.png', tags:['merchant'], label:'商户列表-展开'},
+  {file:'商户详情.png', tags:['merchant'], label:'商户详情'},
+  {file:'可用商户.png', tags:['merchant'], label:'可用商户'},
+  {file:'适用门店弹窗.png', tags:['merchant','modal'], label:'适用门店弹窗'},
+  {file:'入驻.png', tags:['merchant'], label:'商户入驻'},
+];
+
+let activeFilter = null;
+
+function render(filter) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = pages
+    .filter(p => !filter || p.tags.includes(filter))
+    .map((p,i) => `<div class="card" onclick="openModal('${p.file}','${p.label}')">
+      <img src="file:///D:/ChromeDownload/%E6%99%AE%E8%A5%BF%E5%B0%BC/${encodeURIComponent(p.file)}" loading="lazy" onerror="this.parentElement.style.display='none'">
+      <div class="card-label">${p.label}</div>
+    </div>`).join('');
+}
+
+function filterAll() { activeFilter=null; render(null); updateBtns('全部'); }
+function filterTag(t) { activeFilter=t; render(t); updateBtns(t); }
+function updateBtns(tag) {
+  document.querySelectorAll('.toolbar button').forEach(b => b.style.background = b.textContent.includes(tag) || (tag === '全部' && b.textContent.startsWith('全部')) ? '#555' : '#2a2a2a');
+}
+
+function openModal(file, label) {
+  document.getElementById('modalImg').src = `file:///D:/ChromeDownload/%E6%99%AE%E8%A5%BF%E5%B0%BC/${encodeURIComponent(file)}`;
+  document.getElementById('modalInfo').textContent = label;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); if(e.key==='ArrowRight'||e.key==='ArrowLeft') { /* nav */ } });
+
+render(null);
+updateBtns('全部');
+</script>
+</body>
+</html>
