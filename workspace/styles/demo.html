@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="saas">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设计系统演示 — SaaS + ToC</title>
+<link rel="stylesheet" href="styles/design-system.css">
+<style>
+  .demo-section { margin-bottom: 40px; }
+  .demo-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--text-primary); padding-bottom: 8px; border-bottom: 2px solid var(--primary); display: inline-block; }
+  .demo-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .demo-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+  .color-swatch { width: 48px; height: 48px; border-radius: 8px; display: flex; align-items: flex-end; padding: 4px; font-size: 10px; color: white; font-weight: 600; }
+  .theme-switcher { position: fixed; top: 16px; right: 16px; z-index: 9999; background: white; border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; box-shadow: var(--shadow-lg); }
+  .theme-switcher button { padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; background: white; cursor: pointer; font-size: 13px; font-weight: 500; margin-left: 4px; transition: all .15s; }
+  .theme-switcher button.active { background: var(--primary); color: white; border-color: var(--primary); }
+  .split-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .split-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-tertiary); font-weight: 600; margin-bottom: 8px; }
+  @media (max-width: 768px) { .split-demo { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body style="background: var(--bg-page);">
+
+<div class="theme-switcher">
+  <span style="font-size:12px;color:var(--text-secondary);margin-right:4px;">主题：</span>
+  <button class="active" onclick="setTheme('saas')">SaaS Web</button>
+  <button onclick="setTheme('toc')">ToC Mobile</button>
+</div>
+
+<div style="max-width:1200px;margin:0 auto;padding:40px 24px 80px;">
+
+  <h1 style="font-size:28px;font-weight:700;margin-bottom:4px;">PMassistant Design System</h1>
+  <p style="color:var(--text-secondary);margin-bottom:40px;">点击右上角切换 SaaS Web / ToC Mobile 主题</p>
+
+  <!-- Color Palette -->
+  <div class="demo-section">
+    <div class="demo-title">色板 Color Palette</div>
+    <div class="demo-row">
+      <div><div class="demo-label">Primary</div><div class="color-swatch" style="background:var(--primary)">#4F6CF7</div></div>
+      <div><div class="demo-label">Hover</div><div class="color-swatch" style="background:var(--primary-hover)">#3B5BDB</div></div>
+      <div><div class="demo-label">Success</div><div class="color-swatch" style="background:var(--success)">#22C55E</div></div>
+      <div><div class="demo-label">Warning</div><div class="color-swatch" style="background:var(--warning)">#F59E0B</div></div>
+      <div><div class="demo-label">Error</div><div class="color-swatch" style="background:var(--error)">#EF4444</div></div>
+      <div><div class="demo-label">Info</div><div class="color-swatch" style="background:var(--info)">#3B82F6</div></div>
+      <div><div class="demo-label">Dark</div><div class="color-swatch" style="background:var(--bg-dark)">#0F172A</div></div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="demo-section">
+    <div class="demo-title">字体 Typography</div>
+    <div style="margin-bottom:16px;">
+      <div style="font-size:var(--text-4xl);font-weight:700;line-height:1.2;">36px Bold 标题</div>
+      <div style="font-size:var(--text-3xl);font-weight:600;line-height:1.25;margin-top:8px;">28px Semibold 副标题</div>
+      <div style="font-size:var(--text-2xl);font-weight:600;line-height:1.3;margin-top:8px;">22px 二级标题</div>
+      <div style="font-size:var(--text-xl);font-weight:500;margin-top:8px;">18px 三级标题</div>
+      <div style="font-size:var(--text-lg);margin-top:8px;">16px 正文</div>
+      <div style="font-size:var(--text-base);color:var(--text-secondary);margin-top:8px;">14px 辅助文字 Secondary</div>
+      <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:8px;">12px 提示文字 Tertiary</div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="demo-section">
+    <div class="demo-title">按钮 Buttons</div>
+    <div class="demo-row">
+      <button class="btn btn-primary">主要按钮</button>
+      <button class="btn">默认按钮</button>
+      <button class="btn btn-ghost">幽灵按钮</button>
+      <button class="btn btn-success">成功</button>
+      <button class="btn btn-danger">危险</button>
+      <button class="btn btn-link">文字链接</button>
+    </div>
+    <div class="demo-row">
+      <button class="btn btn-primary btn-lg">大按钮</button>
+      <button class="btn btn-primary">中按钮</button>
+      <button class="btn btn-primary btn-sm">小按钮</button>
+      <button class="btn btn-primary" disabled>禁用</button>
+    </div>
+  </div>
+
+  <!-- Tags -->
+  <div class="demo-section">
+    <div class="demo-title">标签 Tags</div>
+    <div class="demo-row">
+      <span class="tag tag-success">已完成</span>
+      <span class="tag tag-processing">进行中</span>
+      <span class="tag tag-warning">待处理</span>
+      <span class="tag tag-error">已失败</span>
+      <span class="tag tag-info">信息</span>
+      <span class="tag tag-default">默认</span>
+      <span class="badge">5</span>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="demo-section">
+    <div class="demo-title">表单 Forms</div>
+    <div class="card">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">项目名称 <span class="req">*</span></label>
+          <input class="form-control" placeholder="请输入项目名称">
+        </div>
+        <div class="form-group">
+          <label class="form-label">状态</label>
+          <select class="form-control">
+            <option>全部状态</option>
+            <option>进行中</option>
+            <option>已完成</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">负责人</label>
+          <input class="form-control" placeholder="请选择负责人">
+        </div>
+        <div class="form-group">
+          <label class="form-label">日期范围</label>
+          <input class="form-control" placeholder="2026-01-01 ~ 2026-12-31">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注</label>
+        <textarea class="form-control" placeholder="请输入备注信息"></textarea>
+        <div class="form-hint">最多 200 字</div>
+      </div>
+      <div class="demo-row" style="margin-top:8px;">
+        <label class="switch"><input type="checkbox" checked><span class="switch-slider"></span></label>
+        <span style="font-size:13px;color:var(--text-secondary);">启用通知</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="demo-section">
+    <div class="demo-title">统计卡片 Stat Cards</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">总任务数</span>
+          <div class="stat-icon primary">📋</div>
+        </div>
+        <div class="stat-value">1,284</div>
+        <div class="stat-change up">↑ 12.5% 较上周</div>
+      </div>
+      <div class="stat-card stat-success">
+        <div class="stat-header">
+          <span class="stat-label">已完成</span>
+          <div class="stat-icon success">✅</div>
+        </div>
+        <div class="stat-value">956</div>
+        <div class="stat-change up">↑ 8.2% 较上周</div>
+      </div>
+      <div class="stat-card stat-warning">
+        <div class="stat-header">
+          <span class="stat-label">进行中</span>
+          <div class="stat-icon warning">⏳</div>
+        </div>
+        <div class="stat-value">243</div>
+        <div class="stat-change down">↓ 3.1% 较上周</div>
+      </div>
+      <div class="stat-card stat-error">
+        <div class="stat-header">
+          <span class="stat-label">异常</span>
+          <div class="stat-icon error">⚠️</div>
+        </div>
+        <div class="stat-value">17</div>
+        <div class="stat-change down">↑ 2 级较昨日</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="demo-section">
+    <div class="demo-title">数据表格 Table</div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <div class="search-input" style="display:flex;align-items:center;border:1px solid var(--border);border-radius:var(--radius-md);height:36px;padding:0 12px;font-size:13px;color:var(--text-tertiary);">🔍 搜索任务名称...</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm">+ 新增</button>
+          <button class="btn btn-sm">导出</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>任务编号</th>
+            <th>任务名称</th>
+            <th>负责人</th>
+            <th>状态</th>
+            <th>进度</th>
+            <th>更新时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500;">#T2026001</td>
+            <td>线路 A 清扫任务</td>
+            <td><div class="flex items-center gap-2"><div class="avatar sm">张</div>张伟</div></td>
+            <td><span class="tag tag-success">已完成</span></td>
+            <td><div class="progress" style="width:80px;"><div class="progress-bar success" style="width:100%"></div></div></td>
+            <td style="color:var(--text-secondary);">2026-05-12 14:30</td>
+            <td class="op-cell"><button class="btn-link">详情</button><button class="btn-link" style="color:var(--error);">删除</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;">#T2026002</td>
+            <td>线路 B 巡检任务</td>
+            <td><div class="flex items-center gap-2"><div class="avatar sm" style="background:#FEF3C7;color:#D97706;">李</div>李明</div></td>
+            <td><span class="tag tag-processing">进行中</span></td>
+            <td><div class="progress" style="width:80px;"><div class="progress-bar" style="width:65%"></div></div></td>
+            <td style="color:var(--text-secondary);">2026-05-13 09:15</td>
+            <td class="op-cell"><button class="btn-link">详情</button><button class="btn-link" style="color:var(--error);">删除</button></td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;">#T2026003</td>
+            <td>站点 C 维护任务</td>
+            <td><div class="flex items-center gap-2"><div class="avatar sm" style="background:#FCE7F3;color:#DB2777;">王</div>王芳</div></td>
+            <td><span class="tag tag-warning">待处理</span></td>
+            <td><div class="progress" style="width:80px;"><div class="progress-bar warning" style="width:10%"></div></div></td>
+            <td style="color:var(--text-secondary);">2026-05-13 10:00</td>
+            <td class="op-cell"><button class="btn-link">详情</button><button class="btn-link" style="color:var(--error);">删除</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:var(--text-secondary);">共 86 条</span>
+        <div class="page-btns">
+          <div class="page-btn">‹</div>
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn">...</div>
+          <div class="page-btn">9</div>
+          <div class="page-btn">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="demo-section">
+    <div class="demo-title">标签页 Tabs</div>
+    <div class="card">
+      <div class="tabs">
+        <div class="tab active" onclick="this.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">全部任务</div>
+        <div class="tab" onclick="this.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">进行中</div>
+        <div class="tab" onclick="this.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">已完成</div>
+        <div class="tab" onclick="this.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">异常</div>
+      </div>
+      <p style="color:var(--text-secondary);font-size:13px;">标签页内容区域</p>
+    </div>
+  </div>
+
+  <!-- Modal Preview -->
+  <div class="demo-section">
+    <div class="demo-title">弹窗 Modal</div>
+    <button class="btn btn-primary" onclick="document.getElementById('demoModal').classList.add('show')">打开弹窗</button>
+  </div>
+
+  <!-- Mobile Preview -->
+  <div class="demo-section">
+    <div class="demo-title">移动端组件预览 Mobile Components</div>
+    <div style="max-width:375px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--bg-page);margin-top:16px;">
+      <!-- Status Bar -->
+      <div class="mobile-status-bar">
+        <span>9:41</span>
+        <span>📶 🔋</span>
+      </div>
+      <!-- Nav Bar -->
+      <div class="mobile-nav-bar">
+        <div class="mobile-nav-title">首页</div>
+      </div>
+      <!-- Content -->
+      <div class="mobile-content" style="padding-bottom:80px;">
+        <!-- Banner -->
+        <div class="m-banner">
+          <div class="m-banner-title">今日任务</div>
+          <div class="m-banner-desc">您有 3 个待处理任务</div>
+        </div>
+        <!-- Search -->
+        <div class="m-search">
+          <span>🔍</span>
+          <input placeholder="搜索任务...">
+        </div>
+        <!-- Grid -->
+        <div class="m-section-header">
+          <span class="m-section-title">快捷功能</span>
+          <span class="m-section-more">更多 ›</span>
+        </div>
+        <div class="m-grid">
+          <div class="m-grid-item">
+            <div class="m-grid-icon" style="background:#EEF1FE;color:#4F6CF7;">📋</div>
+            <span class="m-grid-label">任务</span>
+          </div>
+          <div class="m-grid-item">
+            <div class="m-grid-icon" style="background:#ECFDF5;color:#22C55E;">📊</div>
+            <span class="m-grid-label">统计</span>
+          </div>
+          <div class="m-grid-item">
+            <div class="m-grid-icon" style="background:#FEF3C7;color:#F59E0B;">🔔</div>
+            <span class="m-grid-label">消息</span>
+          </div>
+          <div class="m-grid-item">
+            <div class="m-grid-icon" style="background:#FCE7F3;color:#DB2777;">⚙️</div>
+            <span class="m-grid-label">设置</span>
+          </div>
+        </div>
+        <!-- Cards -->
+        <div class="m-section-header">
+          <span class="m-section-title">最近任务</span>
+          <span class="m-section-more">全部 ›</span>
+        </div>
+        <div class="m-card">
+          <div class="m-card-header">
+            <div class="m-card-title">线路 A 清扫</div>
+            <span class="tag tag-success">已完成</span>
+          </div>
+          <div class="m-card-body">负责区域：科技园 A 栋周边道路</div>
+          <div class="m-card-footer">
+            <span style="font-size:12px;color:var(--text-tertiary);">2026-05-13 09:00</span>
+            <span style="font-size:12px;color:var(--primary);font-weight:500;">查看详情 ›</span>
+          </div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-header">
+            <div class="m-card-title">线路 B 巡检</div>
+            <span class="tag tag-processing">进行中</span>
+          </div>
+          <div class="m-card-body">负责区域：中心大道全段</div>
+          <div class="m-card-footer">
+            <span style="font-size:12px;color:var(--text-tertiary);">2026-05-13 10:30</span>
+            <span style="font-size:12px;color:var(--primary);font-weight:500;">查看详情 ›</span>
+          </div>
+        </div>
+      </div>
+      <!-- Tab Bar -->
+      <div class="mobile-tab-bar" style="position:relative;">
+        <div class="mobile-tab active">
+          <span class="mobile-tab-icon">🏠</span>
+          <span>首页</span>
+        </div>
+        <div class="mobile-tab">
+          <span class="mobile-tab-icon">📋</span>
+          <span>任务</span>
+        </div>
+        <div class="mobile-tab">
+          <span class="mobile-tab-icon">📊</span>
+          <span>统计</span>
+        </div>
+        <div class="mobile-tab">
+          <span class="mobile-tab-icon">👤</span>
+          <span>我的</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Demo Modal -->
+<div class="modal" id="demoModal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <span class="modal-title">新增任务</span>
+      <span class="modal-close" onclick="document.getElementById('demoModal').classList.remove('show')">✕</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">任务名称 <span class="req">*</span></label>
+        <input class="form-control" placeholder="请输入任务名称">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">任务类型</label>
+          <select class="form-control"><option>定线任务</option><option>定点任务</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">负责人</label>
+          <input class="form-control" placeholder="请选择">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">开始时间</label>
+          <input class="form-control" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">结束时间</label>
+          <input class="form-control" type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">备注</label>
+        <textarea class="form-control" placeholder="请输入备注"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="document.getElementById('demoModal').classList.remove('show')">取消</button>
+      <button class="btn btn-primary">确定</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function setTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-switcher button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

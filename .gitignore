@@ -2,10 +2,13 @@
 .claude/settings.local.json
 .claude/settings.json
 
-# Generated prototype outputs
-prototype/
+# Input: user-provided materials (may contain sensitive data)
+input/
 
-# Project-specific assets (not part of the assistant tool)
+# Output: generated deliverables
+output/
+
+# Static resources (not part of the assistant tool)
 assets/
 
 # OS files

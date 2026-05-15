@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI 风格方案对比 - 智慧环卫APP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0c1222;color:#cbd5e1;font-family:'Microsoft YaHei',sans-serif}
+.svg-defs{display:none}
+
+h1{text-align:center;padding:32px 0 6px;font-size:24px;font-weight:700}
+.sub{text-align:center;color:#475569;font-size:13px;margin-bottom:28px}
+
+/* Layout: 3 columns */
+.schemes{display:flex;justify-content:center;gap:32px;padding:0 24px 24px;flex-wrap:wrap}
+
+.scheme-col{width:300px;display:flex;flex-direction:column;align-items:center}
+.scheme-card{width:100%;cursor:pointer;transition:transform .25s}
+.scheme-card:hover{transform:translateY(-3px)}
+
+/* Scheme info */
+.sc-head{margin-bottom:12px;text-align:center}
+.sc-name{font-size:16px;font-weight:700}
+.sc-desc{color:#475569;font-size:11px;margin-top:3px}
+.sc-badge{display:inline-block;background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;font-size:10px;padding:2px 10px;border-radius:4px;font-weight:700;margin-bottom:4px}
+
+/* Phone */
+.phone{width:280px;height:580px;background:#111;border-radius:40px;padding:10px;box-shadow:0 12px 48px rgba(0,0,0,.5);margin:0 auto;position:relative;border:1.5px solid #222}
+.phone-inner{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+
+/* Notch */
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:25px;background:#111;border-radius:0 0 14px 14px;z-index:20;display:flex;align-items:center;justify-content:center;gap:6px}
+.dot{width:7px;height:7px;background:#1a1a2e;border-radius:50%;border:1px solid #333}
+.notch-speaker{width:28px;height:3px;background:#222;border-radius:2px}
+
+/* Status bar */
+.sbar{height:16px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0;font-size:9px;font-weight:600;position:relative;z-index:10}
+
+/* === APP LAYOUT === */
+
+/* Header zone with curve */
+.app-hd{padding:6px 16px 44px;position:relative}
+.app-hd-row{display:flex;justify-content:space-between;align-items:center}
+.app-title{font-size:17px;font-weight:700}
+.app-greet{font-size:10px;opacity:.7;margin-top:1px}
+.hd-icons{display:flex;gap:10px;align-items:center}
+.hd-icons svg{width:18px;height:18px;opacity:.85}
+
+/* Floating stat card */
+.float-card{
+  margin:-32px 12px 10px;
+  border-radius:14px;
+  padding:14px 10px;
+  position:relative;
+  z-index:5;
+  display:flex;
+  justify-content:space-around;
+}
+.fc-item{text-align:center;flex:1;position:relative}
+.fc-item+.fc-item::before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:rgba(128,128,128,.15)}
+.fc-val{font-size:20px;font-weight:800;line-height:1}
+.fc-lbl{font-size:8px;opacity:.55;margin-top:3px}
+
+/* Grid section */
+.grid-sec{padding:4px 12px 6px}
+.gs-title{font-size:12px;font-weight:700;margin-bottom:8px}
+.gs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 0}
+.gs-item{display:flex;flex-direction:column;align-items:center;gap:3px}
+.gs-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.gs-icon svg{width:18px;height:18px}
+.gs-label{font-size:8px;opacity:.6}
+
+/* Notice section */
+.notice-sec{padding:4px 12px;flex:1;overflow:hidden}
+.ns-title{font-size:12px;font-weight:700;margin-bottom:6px}
+.ns-item{display:flex;align-items:center;padding:7px 8px;border-radius:10px;margin-bottom:5px}
+.ns-dot{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:7px}
+.ns-dot svg{width:14px;height:14px}
+.ns-body{flex:1;min-width:0}
+.ns-t{font-size:10px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-s{font-size:8px;opacity:.45;margin-top:1px}
+.ns-tag{font-size:8px;padding:2px 6px;border-radius:4px;font-weight:600;flex-shrink:0}
+
+/* Tab bar */
+.tbar{height:52px;display:flex;align-items:center;justify-content:space-around;border-top:1px solid rgba(0,0,0,.04);flex-shrink:0}
+.tbar-item{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:8px;opacity:.35}
+.tbar-item svg{width:19px;height:19px}
+.tbar-item.on{opacity:1}
+
+/* Color bar */
+.cbar{display:flex;gap:5px;margin-top:14px}
+.cb{width:32px;height:32px;border-radius:6px;border:1.5px solid rgba(255,255,255,.06);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;font-size:6px;font-weight:600}
+
+/* ===== Color Themes ===== */
+
+/* A: 科技蓝 */
+.th-a .phone-inner{background:#f1f5f9;color:#0f172a}
+.th-a .sbar{color:#fff}
+.th-a .app-hd{background:linear-gradient(160deg,#1d4ed8,#3b82f6);color:#fff}
+.th-a .app-hd svg{stroke:#fff}
+.th-a .float-card{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.th-a .fc-item .fc-val{color:#1d4ed8}
+.th-a .fc-item:nth-child(2) .fc-val{color:#16a34a}
+.th-a .fc-item:nth-child(3) .fc-val{color:#dc2626}
+.th-a .fc-item:nth-child(4) .fc-val{color:#d97706}
+.th-a .gs-icon{background:#eff6ff}
+.th-a .gs-icon svg{stroke:#2563eb}
+.th-a .gs-item:nth-child(2) .gs-icon{background:#f0fdf4}
+.th-a .gs-item:nth-child(2) .gs-icon svg{stroke:#16a34a}
+.th-a .gs-item:nth-child(3) .gs-icon{background:#fef2f2}
+.th-a .gs-item:nth-child(3) .gs-icon svg{stroke:#dc2626}
+.th-a .gs-item:nth-child(4) .gs-icon{background:#fff7ed}
+.th-a .gs-item:nth-child(4) .gs-icon svg{stroke:#ea580c}
+.th-a .gs-item:nth-child(5) .gs-icon{background:#faf5ff}
+.th-a .gs-item:nth-child(5) .gs-icon svg{stroke:#9333ea}
+.th-a .gs-item:nth-child(6) .gs-icon{background:#ecfeff}
+.th-a .gs-item:nth-child(6) .gs-icon svg{stroke:#0891b2}
+.th-a .gs-item:nth-child(7) .gs-icon{background:#fefce8}
+.th-a .gs-item:nth-child(7) .gs-icon svg{stroke:#ca8a04}
+.th-a .gs-item:nth-child(8) .gs-icon{background:#fdf2f8}
+.th-a .gs-item:nth-child(8) .gs-icon svg{stroke:#db2777}
+.th-a .ns-item{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.th-a .ns-dot{background:#fef2f2}
+.th-a .ns-dot svg{stroke:#dc2626}
+.th-a .ns-tag{background:#fef2f2;color:#dc2626}
+.th-a .ns-item:nth-child(2) .ns-dot{background:#eff6ff}
+.th-a .ns-item:nth-child(2) .ns-dot svg{stroke:#2563eb}
+.th-a .ns-item:nth-child(2) .ns-tag{background:#eff6ff;color:#2563eb}
+.th-a .tbar{background:#fff}
+.th-a .tbar-item svg{stroke:#94a3b8}
+.th-a .tbar-item.on svg{stroke:#1d4ed8}
+.th-a .tbar-item.on{color:#1d4ed8}
+
+/* B: 清新绿 */
+.th-b .phone-inner{background:#f0faf4;color:#0f172a}
+.th-b .sbar{color:#fff}
+.th-b .app-hd{background:linear-gradient(160deg,#047857,#10b981);color:#fff}
+.th-b .app-hd svg{stroke:#fff}
+.th-b .float-card{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.th-b .fc-item .fc-val{color:#047857}
+.th-b .fc-item:nth-child(2) .fc-val{color:#2563eb}
+.th-b .fc-item:nth-child(3) .fc-val{color:#dc2626}
+.th-b .fc-item:nth-child(4) .fc-val{color:#d97706}
+.th-b .gs-icon{background:#ecfdf5}
+.th-b .gs-icon svg{stroke:#059669}
+.th-b .gs-item:nth-child(2) .gs-icon{background:#eff6ff}
+.th-b .gs-item:nth-child(2) .gs-icon svg{stroke:#2563eb}
+.th-b .gs-item:nth-child(3) .gs-icon{background:#fef2f2}
+.th-b .gs-item:nth-child(3) .gs-icon svg{stroke:#dc2626}
+.th-b .gs-item:nth-child(4) .gs-icon{background:#fff7ed}
+.th-b .gs-item:nth-child(4) .gs-icon svg{stroke:#ea580c}
+.th-b .gs-item:nth-child(5) .gs-icon{background:#faf5ff}
+.th-b .gs-item:nth-child(5) .gs-icon svg{stroke:#9333ea}
+.th-b .gs-item:nth-child(6) .gs-icon{background:#ecfeff}
+.th-b .gs-item:nth-child(6) .gs-icon svg{stroke:#0891b2}
+.th-b .gs-item:nth-child(7) .gs-icon{background:#fefce8}
+.th-b .gs-item:nth-child(7) .gs-icon svg{stroke:#ca8a04}
+.th-b .gs-item:nth-child(8) .gs-icon{background:#fdf2f8}
+.th-b .gs-item:nth-child(8) .gs-icon svg{stroke:#db2777}
+.th-b .ns-item{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.th-b .ns-dot{background:#fef2f2}
+.th-b .ns-dot svg{stroke:#dc2626}
+.th-b .ns-tag{background:#fef2f2;color:#dc2626}
+.th-b .ns-item:nth-child(2) .ns-dot{background:#ecfdf5}
+.th-b .ns-item:nth-child(2) .ns-dot svg{stroke:#059669}
+.th-b .ns-item:nth-child(2) .ns-tag{background:#ecfdf5;color:#059669}
+.th-b .tbar{background:#fff}
+.th-b .tbar-item svg{stroke:#94a3b8}
+.th-b .tbar-item.on svg{stroke:#047857}
+.th-b .tbar-item.on{color:#047857}
+
+/* C: 沉稳深蓝 */
+.th-c .phone-inner{background:#e8edf5;color:#0f172a}
+.th-c .sbar{color:#fff}
+.th-c .app-hd{background:linear-gradient(160deg,#0f2942,#1e4976);color:#fff}
+.th-c .app-hd svg{stroke:#fff}
+.th-c .float-card{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.th-c .fc-item .fc-val{color:#0f2942}
+.th-c .fc-item:nth-child(2) .fc-val{color:#d97706}
+.th-c .fc-item:nth-child(3) .fc-val{color:#ea580c}
+.th-c .fc-item:nth-child(4) .fc-val{color:#dc2626}
+.th-c .gs-icon{background:#eef2f7}
+.th-c .gs-icon svg{stroke:#1e4976}
+.th-c .gs-item:nth-child(2) .gs-icon{background:#fff7ed}
+.th-c .gs-item:nth-child(2) .gs-icon svg{stroke:#b45309}
+.th-c .gs-item:nth-child(3) .gs-icon{background:#fef2f2}
+.th-c .gs-item:nth-child(3) .gs-icon svg{stroke:#dc2626}
+.th-c .gs-item:nth-child(4) .gs-icon{background:#fffbeb}
+.th-c .gs-item:nth-child(4) .gs-icon svg{stroke:#92400e}
+.th-c .gs-item:nth-child(5) .gs-icon{background:#faf5ff}
+.th-c .gs-item:nth-child(5) .gs-icon svg{stroke:#7c3aed}
+.th-c .gs-item:nth-child(6) .gs-icon{background:#ecfeff}
+.th-c .gs-item:nth-child(6) .gs-icon svg{stroke:#0891b2}
+.th-c .gs-item:nth-child(7) .gs-icon{background:#fefce8}
+.th-c .gs-item:nth-child(7) .gs-icon svg{stroke:#a16207}
+.th-c .gs-item:nth-child(8) .gs-icon{background:#fdf2f8}
+.th-c .gs-item:nth-child(8) .gs-icon svg{stroke:#be185d}
+.th-c .ns-item{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.th-c .ns-dot{background:#fff7ed}
+.th-c .ns-dot svg{stroke:#d97706}
+.th-c .ns-tag{background:#fff7ed;color:#b45309}
+.th-c .ns-item:nth-child(2) .ns-dot{background:#eef2f7}
+.th-c .ns-item:nth-child(2) .ns-dot svg{stroke:#1e4976}
+.th-c .ns-item:nth-child(2) .ns-tag{background:#eef2f7;color:#1e4976}
+.th-c .tbar{background:#fff}
+.th-c .tbar-item svg{stroke:#94a3b8}
+.th-c .tbar-item.on svg{stroke:#1e4976}
+.th-c .tbar-item.on{color:#1e4976}
+
+/* Bottom */
+.bottom{text-align:center;padding:16px 0 48px}
+.sel-txt{font-size:14px;color:#60a5fa;margin-bottom:12px;min-height:20px}
+.btn-row{display:flex;gap:12px;justify-content:center}
+.btn{padding:10px 32px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff}
+.btn-g{background:transparent;color:#64748b;border:1.5px solid #334155}
+</style>
+</head>
+<body>
+
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+  <symbol id="i-leave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M16 18h.01"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+</svg>
+
+<h1>智慧环卫 APP — UI 风格方案</h1>
+<p class="sub">点击卡片选择，确认后进入原型生成</p>
+
+<div class="schemes">
+
+  <!-- ===== A ===== -->
+  <div class="scheme-col th-a" onclick="pick('A')">
+    <div class="sc-head"><span class="sc-badge">推荐</span><div class="sc-name">方案A · 科技蓝</div><div class="sc-desc">#2563EB · 专业可靠 · 户外强光可读</div></div>
+    <div class="scheme-card">
+      <div class="phone"><div class="phone-inner">
+        <div class="notch"><div class="dot"></div><div class="notch-speaker"></div><div class="dot"></div></div>
+        <div class="sbar"><span>9:41</span><span>●●● ▶ ■</span></div>
+        <div class="app-hd">
+          <div class="app-hd-row">
+            <div><div class="app-title">智慧环卫</div><div class="app-greet">下午好，张主管</div></div>
+            <div class="hd-icons"><svg><use href="#i-search"/></svg><svg><use href="#i-bell"/></svg></div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="fc-item"><div class="fc-val">128</div><div class="fc-lbl">应到人数</div></div>
+          <div class="fc-item"><div class="fc-val">115</div><div class="fc-lbl">实到人数</div></div>
+          <div class="fc-item"><div class="fc-val">5</div><div class="fc-lbl">报警数</div></div>
+          <div class="fc-item"><div class="fc-val">12</div><div class="fc-lbl">待处理</div></div>
+        </div>
+        <div class="grid-sec">
+          <div class="gs-title">常用功能</div>
+          <div class="gs-grid">
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-chart"/></svg></div><div class="gs-label">考勤统计</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-leave"/></svg></div><div class="gs-label">请假申请</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-camera"/></svg></div><div class="gs-label">事件上报</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-pin"/></svg></div><div class="gs-label">考勤打卡</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-check"/></svg></div><div class="gs-label">审批</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-monitor"/></svg></div><div class="gs-label">数据监控</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-swap"/></svg></div><div class="gs-label">调班</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-grid"/></svg></div><div class="gs-label">绘制网格</div></div>
+          </div>
+        </div>
+        <div class="notice-sec">
+          <div class="ns-title">最新动态</div>
+          <div class="ns-item"><div class="ns-dot"><svg><use href="#i-alert"/></svg></div><div class="ns-body"><div class="ns-t">车辆超速报警</div><div class="ns-s">闽A·12345 · 滨江路 · 10:23</div></div><div class="ns-tag">报警</div></div>
+          <div class="ns-item"><div class="ns-dot"><svg><use href="#i-event"/></svg></div><div class="ns-body"><div class="ns-t">路面垃圾未清理</div><div class="ns-s">东大街3号网格 · 2分钟前</div></div><div class="ns-tag">待处理</div></div>
+        </div>
+        <div class="tbar">
+          <div class="tbar-item"><svg><use href="#i-msg"/></svg>消息</div>
+          <div class="tbar-item"><svg><use href="#i-event"/></svg>事件</div>
+          <div class="tbar-item on"><svg><use href="#i-home"/></svg>工作台</div>
+          <div class="tbar-item"><svg><use href="#i-people"/></svg>通讯</div>
+          <div class="tbar-item"><svg><use href="#i-user"/></svg>我的</div>
+        </div>
+      </div></div>
+    </div>
+    <div class="cbar">
+      <div class="cb" style="background:#2563eb;color:#fff">主色</div>
+      <div class="cb" style="background:#3b82f6;color:#fff">辅色</div>
+      <div class="cb" style="background:#dc2626;color:#fff">报警</div>
+      <div class="cb" style="background:#16a34a;color:#fff">正常</div>
+      <div class="cb" style="background:#f1f5f9;color:#475569">背景</div>
+    </div>
+  </div>
+
+  <!-- ===== B ===== -->
+  <div class="scheme-col th-b" onclick="pick('B')">
+    <div class="sc-head"><div class="sc-name">方案B · 清新绿</div><div class="sc-desc">#047857 · 绿色环卫 · 自然环保</div></div>
+    <div class="scheme-card">
+      <div class="phone"><div class="phone-inner">
+        <div class="notch"><div class="dot"></div><div class="notch-speaker"></div><div class="dot"></div></div>
+        <div class="sbar"><span>9:41</span><span>●●● ▶ ■</span></div>
+        <div class="app-hd">
+          <div class="app-hd-row">
+            <div><div class="app-title">智慧环卫</div><div class="app-greet">下午好，张主管</div></div>
+            <div class="hd-icons"><svg><use href="#i-search"/></svg><svg><use href="#i-bell"/></svg></div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="fc-item"><div class="fc-val">128</div><div class="fc-lbl">应到人数</div></div>
+          <div class="fc-item"><div class="fc-val">115</div><div class="fc-lbl">实到人数</div></div>
+          <div class="fc-item"><div class="fc-val">5</div><div class="fc-lbl">报警数</div></div>
+          <div class="fc-item"><div class="fc-val">12</div><div class="fc-lbl">待处理</div></div>
+        </div>
+        <div class="grid-sec">
+          <div class="gs-title">常用功能</div>
+          <div class="gs-grid">
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-chart"/></svg></div><div class="gs-label">考勤统计</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-leave"/></svg></div><div class="gs-label">请假申请</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-camera"/></svg></div><div class="gs-label">事件上报</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-pin"/></svg></div><div class="gs-label">考勤打卡</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-check"/></svg></div><div class="gs-label">审批</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-monitor"/></svg></div><div class="gs-label">数据监控</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-swap"/></svg></div><div class="gs-label">调班</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-grid"/></svg></div><div class="gs-label">绘制网格</div></div>
+          </div>
+        </div>
+        <div class="notice-sec">
+          <div class="ns-title">最新动态</div>
+          <div class="ns-item"><div class="ns-dot"><svg><use href="#i-alert"/></svg></div><div class="ns-body"><div class="ns-t">车辆超速报警</div><div class="ns-s">闽A·12345 · 滨江路 · 10:23</div></div><div class="ns-tag">报警</div></div>
+          <div class="ns-item"><div class="ns-dot"><svg><use href="#i-event"/></svg></div><div class="ns-body"><div class="ns-t">路面垃圾未清理</div><div class="ns-s">东大街3号网格 · 2分钟前</div></div><div class="ns-tag">待处理</div></div>
+        </div>
+        <div class="tbar">
+          <div class="tbar-item"><svg><use href="#i-msg"/></svg>消息</div>
+          <div class="tbar-item"><svg><use href="#i-event"/></svg>事件</div>
+          <div class="tbar-item on"><svg><use href="#i-home"/></svg>工作台</div>
+          <div class="tbar-item"><svg><use href="#i-people"/></svg>通讯</div>
+          <div class="tbar-item"><svg><use href="#i-user"/></svg>我的</div>
+        </div>
+      </div></div>
+    </div>
+    <div class="cbar">
+      <div class="cb" style="background:#047857;color:#fff">主色</div>
+      <div class="cb" style="background:#10b981;color:#fff">辅色</div>
+      <div class="cb" style="background:#dc2626;color:#fff">报警</div>
+      <div class="cb" style="background:#d97706;color:#fff">警告</div>
+      <div class="cb" style="background:#f0faf4;color:#475569">背景</div>
+    </div>
+  </div>
+
+  <!-- ===== C ===== -->
+  <div class="scheme-col th-c" onclick="pick('C')">
+    <div class="sc-head"><div class="sc-name">方案C · 沉稳深蓝</div><div class="sc-desc">#1E4976 · 政务风格 · 管理严肃</div></div>
+    <div class="scheme-card">
+      <div class="phone"><div class="phone-inner">
+        <div class="notch"><div class="dot"></div><div class="notch-speaker"></div><div class="dot"></div></div>
+        <div class="sbar"><span>9:41</span><span>●●● ▶ ■</span></div>
+        <div class="app-hd">
+          <div class="app-hd-row">
+            <div><div class="app-title">智慧环卫</div><div class="app-greet">下午好，张主管</div></div>
+            <div class="hd-icons"><svg><use href="#i-search"/></svg><svg><use href="#i-bell"/></svg></div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="fc-item"><div class="fc-val">128</div><div class="fc-lbl">应到人数</div></div>
+          <div class="fc-item"><div class="fc-val">115</div><div class="fc-lbl">实到人数</div></div>
+          <div class="fc-item"><div class="fc-val">5</div><div class="fc-lbl">报警数</div></div>
+          <div class="fc-item"><div class="fc-val">12</div><div class="fc-lbl">待处理</div></div>
+        </div>
+        <div class="grid-sec">
+          <div class="gs-title">常用功能</div>
+          <div class="gs-grid">
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-chart"/></svg></div><div class="gs-label">考勤统计</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-leave"/></svg></div><div class="gs-label">请假申请</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-camera"/></svg></div><div class="gs-label">事件上报</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-pin"/></svg></div><div class="gs-label">考勤打卡</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-check"/></svg></div><div class="gs-label">审批</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-monitor"/></svg></div><div class="gs-label">数据监控</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-swap"/></svg></div><div class="gs-label">调班</div></div>
+            <div class="gs-item"><div class="gs-icon"><svg><use href="#i-grid"/></svg></div><div class="gs-label">绘制网格</div></div>
+          </div>
+        </div>
+        <div class="notice-sec">
+          <div class="ns-title">最新动态</div>
+          <div class="ns-item"><div class="ns-dot"><svg><use href="#i-alert"/></svg></div><div class="ns-body"><div class="ns-t">车辆超速报警</div><div class="ns-s">闽A·12345 · 滨江路 · 10:23</div></div><div class="ns-tag">报警</div></div>
+          <div class="ns-item"><div class="ns-dot"><svg><use href="#i-event"/></svg></div><div class="ns-body"><div class="ns-t">路面垃圾未清理</div><div class="ns-s">东大街3号网格 · 2分钟前</div></div><div class="ns-tag">待处理</div></div>
+        </div>
+        <div class="tbar">
+          <div class="tbar-item"><svg><use href="#i-msg"/></svg>消息</div>
+          <div class="tbar-item"><svg><use href="#i-event"/></svg>事件</div>
+          <div class="tbar-item on"><svg><use href="#i-home"/></svg>工作台</div>
+          <div class="tbar-item"><svg><use href="#i-people"/></svg>通讯</div>
+          <div class="tbar-item"><svg><use href="#i-user"/></svg>我的</div>
+        </div>
+      </div></div>
+    </div>
+    <div class="cbar">
+      <div class="cb" style="background:#0f2942;color:#fff">主色</div>
+      <div class="cb" style="background:#1e4976;color:#fff">辅色</div>
+      <div class="cb" style="background:#d97706;color:#fff">强调</div>
+      <div class="cb" style="background:#ea580c;color:#fff">报警</div>
+      <div class="cb" style="background:#e8edf5;color:#475569">背景</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom">
+  <div class="sel-txt" id="selTxt">当前选择：方案A · 科技蓝</div>
+  <div class="btn-row">
+    <button class="btn btn-p" onclick="ok()">确认选择</button>
+    <button class="btn btn-g" onclick="adj()">需要调整</button>
+  </div>
+</div>
+
+<script>
+const M={A:'科技蓝',B:'清新绿',C:'沉稳深蓝'};
+let cur='A';
+function pick(s){
+  cur=s;
+  document.querySelectorAll('.scheme-col').forEach(e=>e.style.outline='none');
+  document.querySelector(`.th-${s.toLowerCase()}`).style.outline='2px solid #60a5fa';
+  document.getElementById('selTxt').textContent=`当前选择：方案${s} · ${M[s]}`;
+}
+function ok(){alert(`已确认方案${cur}（${M[cur]}），将进入原型生成。`)}
+function adj(){const t=prompt('描述你想调整的方向：');if(t)alert('收到，我会重新调整。')}
+pick('A');
+</script>
+</body>
+</html>
