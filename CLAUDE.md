@@ -39,7 +39,8 @@ PMassistant/
 │   ├── design-analysis/                设计稿分析结果（JSON/TXT/viewer）
 │   ├── design-preferences.md           客户设计偏好记录
 │   └── styles/                         设计系统 & 风格预览
-│       ├── design-system.css
+│       ├── design-system.css               多主题设计系统（SaaS / ToC / Liquid Glass）
+│       ├── liquid-glass-design-spec.md      液态玻璃风格完整规范
 │       └── *.html
 │
 ├── output/                         ← 输出：最终交付物（gitignore）
@@ -251,9 +252,10 @@ PMassistant/
    - 色调偏好（深色/浅色、冷色/暖色）
 2. 根据项目特征直接推荐 2-3 个 UI 风格方案（不再调用 ui-ux-pro-max 技能）：
    - 可参考 `.claude/skills/gradient-picker.md` 中的渐变配色
-   - 可参考 `workspace/styles/design-system.css` 中的设计系统
+   - 可参考 `workspace/styles/design-system.css` 中的设计系统（含 SaaS Web / ToC Mobile / Liquid Glass 三套主题）
    - 每个方案包含：风格名称、主色/辅色/背景色、字体、圆角/阴影特点
    - 说明每个方案的适用场景
+   - 如果客户希望使用液态玻璃（Liquid Glass）风格，参考 `workspace/styles/liquid-glass-design-spec.md` 中的完整规范
 
 ### 输出格式
 
@@ -447,6 +449,7 @@ PMassistant/
 - [ ] 空状态/占位内容是否有视觉提示
 - [ ] 页面间导航是否有返回按钮
 - [ ] 毛玻璃面板是否使用了 `backdrop-filter:blur` + `border:1px solid rgba(255,255,255,.4)`
+- [ ] 商品/店铺图片是否使用 LoremFlickr 真实图片替换了占位渐变（无 `<svg><use href="#i-store"/></svg>` 残留）
 
 ### 6. 列表页 → 详情页默认规则
 
@@ -457,6 +460,36 @@ PMassistant/
 - 如果 PRD 中没有，至少包含：基本信息展示区 + 时间线/操作记录
 
 **分批约束**：详情页也应遵循分批递进策略。第 2 批优先展开一个 Tab 下的全部二级页面（含列表对应的详情页），第 3 批再补充剩余详情/弹窗。不要试图一次性生成所有详情页——优先保证每批质量，而非数量。
+
+### 7. 商品/店铺图片处理
+
+当原型中包含商品图片、店铺图片、封面图等需要展示真实图片的场景时，**必须使用 [LoremFlickr](https://loremflickr.com) 免费图床**替换占位的渐变/SVG 图标。
+
+**图片来源**：`https://loremflickr.com/{width}/{height}/{keyword1},{keyword2}`
+- 根据商品/店铺名称选择对应的英文关键词（如火锅→hotpot、咖啡→coffee、快餐→fast-food）
+- 同一商品多次出现时使用相同的关键词组合，保持图片风格一致
+- 封面大图用 `640/480` 或 `640/400`，缩略图用 `320/240`
+
+**实施步骤**：
+1. 更新 CSS：为图片容器类添加 `background-size:cover;background-position:center`，并将子元素 `svg` 设为 `display:none`
+2. 为每个图片容器添加内联样式：`style="background-image:url(https://loremflickr.com/WIDTH/HEIGHT/KEYWORD)"`
+3. 移除容器内的 `<svg><use href="#i-store"/></svg>` 占位图标
+4. CSS 渐变背景保留在类定义中作为加载失败时的 fallback
+
+**关键词映射示例**：
+
+| 商品/店铺类型 | 关键词 |
+|-------------|--------|
+| 火锅/麻辣/川菜 | `hotpot,chinese-food` |
+| 咖啡/拿铁 | `latte,coffee` |
+| 快餐/汉堡 | `fast-food,burger` |
+| 海鲜/自助 | `seafood,buffet` |
+| 茶饮/奶茶 | `tea,bubble-tea` |
+| 酒店/住宿 | `hotel,room` |
+| 美容/SPA | `spa,beauty` |
+| 火锅店/中餐馆 | `hotpot-restaurant,chinese` |
+| 咖啡店 | `starbucks,cafe,coffee-shop` |
+| 快餐店 | `mcdonalds,fast-food` |
 
 ---
 
@@ -579,4 +612,11 @@ PMassistant/
    - 渐变色：参考 `.claude/skills/gradient-picker.md`（180 个线性渐变，按色系分类）
    - 配色板：参考 `.claude/skills/colorion-palettes.md`（48 个 Material Design 调色板，按色系分类）
    - 更多配色：https://material.colorion.co/ （在线 3329 个调色板，可通过 `/palette/N` 访问具体配色）
-8. **UI 实现规范**：生成原型前必须阅读并遵守上方「UI 实现规范」章节的 6 条规则，这是历史项目中客户反复纠正后沉淀的标准。
+8. **UI 实现规范**：生成原型前必须阅读并遵守上方「UI 实现规范」章节的 7 条规则，这是历史项目中客户反复纠正后沉淀的标准。
+9. **液态玻璃风格**（Liquid Glass）：当客户选择此风格时，必须阅读 `workspace/styles/liquid-glass-design-spec.md` 获取完整设计参数。关键规则：
+   - 固定栏（Tab Bar、导航栏、浮层）使用 `backdrop-filter:blur(20px)` + 半透明背景
+   - 卡片谨慎使用玻璃效果，纯色背景页面不必加
+   - CTA 按钮、大量文字列表**禁止**使用玻璃效果
+   - 禁止多层玻璃叠加（玻璃弹窗内不再放玻璃卡片）
+   - 不支持 `backdrop-filter` 的设备降级为 `rgba(255,255,255,0.95)`
+   - 完整参数和决策树见规范文件
